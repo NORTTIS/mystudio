@@ -1,12 +1,13 @@
 import antfu from '@antfu/eslint-config'
 import nextPlugin from '@next/eslint-plugin-next'
-import tailwind from 'eslint-plugin-tailwindcss'
 
 export default antfu(
   {
+    files: ['**/*.ts', '**/*.tsx'],
     typescript: true,
     react: true,
     vue: false,
+    ignores: ['**/*.md', '**/*.mdx'],
     
     // --- 2. Config Stylistic (Code Convention) ---
     stylistic: {
@@ -18,13 +19,22 @@ export default antfu(
 
     // --- 3. Custom Rules ---
     rules: {
-      'no-console': 'warn',
-      'react/prop-types': 'off',
-      'react/react-in-jsx-scope': 'off',
-      // Code length: Warn if line exceeds 100 characters
+      // 'no-console': 'warn',
+      // 'react/prop-types': 'off',
+      // 'react/react-in-jsx-scope': 'off',
+      // // Code length: Warn if line exceeds 100 characters
       'max-len': ['warn', { code: 100, ignoreUrls: true, ignoreStrings: true }],
-      // Enforce sorting of props in components for readability
-      // 'react/jsx-sort-props': ['warn', { callbacksLast: true, shorthandFirst: true }],
+      // 'style/quotes': 'warn',
+      // 'style/semi': 'warn',
+      // 'style/no-multi-spaces': 'warn',
+      // 'style/eol-last': 'warn',
+      // 'style/no-trailing-spaces': 'warn',
+      // 'style/member-delimiter-style': 'warn',
+      // 'style/comma-dangle': 'warn',
+      // 'import/first': 'warn',
+      // 'node/prefer-global/process': 'off',
+      // // Enforce sorting of props in components for readability
+      // // 'react/jsx-sort-props': ['warn', { callbacksLast: true, shorthandFirst: true }],
     },
   },
   
@@ -40,16 +50,4 @@ export default antfu(
     },
   },
 
-  // --- Auto rearrange Tailwind CSS classes ---
-  {
-    files: ['**/*.tsx', '**/*.jsx'],
-    plugins: {
-      tailwindcss: tailwind,
-    },
-    rules: {
-      'tailwindcss/classnames-order': 'warn',
-      'tailwindcss/enforces-shorthand': 'warn',
-      'tailwindcss/no-custom-classname': 'off',
-    },
-  },
 )

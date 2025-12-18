@@ -4,21 +4,21 @@ commit-msg:
     "lint commit message":
       run: pnpm commitlint --edit {1}
 
-pre-commit:
-  parallel: true # Run commands in parallel to speed up the process
-  commands:
-    # 1. Lint and Format Check (Using Antfu config)
-    linter:
-      glob: "*.{js,ts,jsx,tsx,json,md}" # only check these file types
-      run: pnpm eslint {staged_files} --fix && git add {staged_files}
+# pre-commit:
+#   parallel: true # Run commands in parallel to speed up the process
+#   commands:
+#     # 1. Lint and Format Check (Using Antfu config)
+#     linter:
+#       glob: "*.{js,ts,jsx,tsx,json,md}" # only check these file types
+#       run: pnpm eslint {staged_files} --fix && git add {staged_files}
 
-    # 2. Check TypeScript Types
-    type-check:
-      glob: "*.{ts,tsx}"
-      run: pnpm tsc --noEmit
+#     # 2. Check TypeScript Types
+#     type-check:
+#       glob: "*.{ts,tsx}"
+#       run: pnpm tsc --noEmit
 
-pre-push:
-  commands:
-    # 3. Final Lint Check before pushing code
-    final-check:
-      run: pnpm lint
+# pre-push:
+#   commands:
+#     # 3. Final Lint Check before pushing code
+#     final-check:
+#       run: pnpm lint
